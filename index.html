@@ -193,6 +193,26 @@
               </ul>
           </li>
           <li>
+            <a href="#anexos-de-contrato" class="toc-h1 toc-link" data-title="Anexos de contrato">Anexos de contrato</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#lista-anexos-do-contrato" class="toc-h2 toc-link" data-title="Lista Anexos do Contrato">Lista Anexos do Contrato</a>
+                  </li>
+                  <li>
+                    <a href="#detalhes-do-anexo" class="toc-h2 toc-link" data-title="Detalhes do Anexo">Detalhes do Anexo</a>
+                  </li>
+                  <li>
+                    <a href="#download-do-anexo" class="toc-h2 toc-link" data-title="Download do Anexo">Download do Anexo</a>
+                  </li>
+                  <li>
+                    <a href="#conteudo-do-anexo" class="toc-h2 toc-link" data-title="Conteúdo do Anexo">Conteúdo do Anexo</a>
+                  </li>
+                  <li>
+                    <a href="#fluxo-recomendado" class="toc-h2 toc-link" data-title="Fluxo recomendado">Fluxo recomendado</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
             <a href="#plano-de-assinaturas" class="toc-h1 toc-link" data-title="Plano de assinaturas">Plano de assinaturas</a>
               <ul class="toc-list-h2">
                   <li>
@@ -1198,6 +1218,44 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
         </span><span class="p">}</span><span class="w">
     </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
+</span></code></pre><h3 id='busca-empresa-por-nome'>Busca Empresa por nome</h3>
+<div class="api-endpoint">
+  <div class="endpoint-data">
+    <i class="label label-get">GET</i>
+     api/v1/companies/search?name=fintatec&page=1&per_page=50
+  </div>
+</div>
+
+<p>Busca empresas clientes por um trecho do nome, em qualquer posição, sem diferenciar maiúsculas, minúsculas nem acentos.</p>
+
+<ul>
+<li>Procura no nome fantasia (<code>name</code>) e na razão social (<code>company_name</code>).</li>
+<li>Retorna só empresas clientes; as organizações (emissoras) não aparecem.</li>
+<li>A resposta é paginada: <code>page</code> (padrão 1) e <code>per_page</code> (padrão 50, máximo 100), com <code>page</code>, <code>per_page</code> e
+<code>total_pages</code> no retorno, em ordem de nome.</li>
+<li>Se <code>cnpj</code> também for enviado, a busca é feita pelo <code>cnpj</code>, no formato da busca acima, e o <code>name</code> é ignorado.</li>
+</ul>
+
+<blockquote>
+<p>Exemplo do retorno (busca por nome)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"per_page"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"companies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2122</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"account_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fintatec Ação"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"company_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fintatec Tecnologia Ltda"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"cnpj"</span><span class="p">:</span><span class="w"> </span><span class="s2">"55.391.268/0001-93"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"company"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10/12/2018 15:26:12 -02:00"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10/12/2018 15:26:12 -02:00"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
 </span></code></pre>
           <p><br>
 <p><strong>HTTP Status Code</strong></p></p>
@@ -1608,6 +1666,41 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
             </span><span class="s2">"allow_email_on_nfse"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
             </span><span class="s2">"myfinance_customer_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2416551</span><span class="p">,</span><span class="w">
             </span><span class="s2">"myfinance_errors"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"05/12/2018 14:03:36 -02:00"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre><h3 id='busca-pessoa-por-nome'>Busca Pessoa por nome</h3>
+<div class="api-endpoint">
+  <div class="endpoint-data">
+    <i class="label label-get">GET</i>
+     api/v1/people/search?name=joao&page=1&per_page=50
+  </div>
+</div>
+
+<p>Busca pessoas por um trecho do nome, em qualquer posição, sem diferenciar maiúsculas, minúsculas nem acentos
+(<code>joao</code> encontra &quot;João da Silva&quot;).</p>
+
+<ul>
+<li>A resposta é paginada: <code>page</code> (padrão 1) e <code>per_page</code> (padrão 50, máximo 100), com <code>page</code>, <code>per_page</code> e
+<code>total_pages</code> no retorno, em ordem de nome.</li>
+<li>Se <code>cpf</code> também for enviado, a busca é feita pelo <code>cpf</code>, no formato da busca acima, e o <code>name</code> é ignorado.</li>
+</ul>
+
+<blockquote>
+<p>Exemplo do retorno (busca por nome)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"per_page"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"people"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1543</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"account_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"João da Silva"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"cpf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"82868688977"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"joao@email.com"</span><span class="p">,</span><span class="w">
             </span><span class="s2">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"05/12/2018 14:03:36 -02:00"</span><span class="w">
         </span><span class="p">}</span><span class="w">
     </span><span class="p">]</span><span class="w">
@@ -2092,6 +2185,22 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
   </div>
 </div>
 
+<p><br>
+<strong> Anexos </strong></p>
+
+<p>Para enviar anexos, use o campo <code>attachments</code>, uma lista com <code>filename</code>, <code>content</code> (conteúdo do arquivo em Base64) e
+<code>content_type</code> (ver os campos logo abaixo). <strong>O corpo precisa vir dentro de <code>&quot;contract&quot;</code></strong>, como no
+exemplo: sem esse embrulho, o contrato é salvo, mas os anexos são ignorados.</p>
+
+<ul>
+<li>Tipos aceitos: PDF (<code>application/pdf</code>), DOCX (<code>application/vnd.openxmlformats-officedocument.wordprocessingml.document</code>),
+TXT (<code>text/plain</code>), PNG (<code>image/png</code>) e JPG (<code>image/jpeg</code>).</li>
+<li>Até <strong>10 MB</strong> por arquivo e <strong>5 arquivos</strong> por requisição.</li>
+<li>O <code>content_type</code> precisa corresponder ao conteúdo do arquivo.</li>
+<li>Fora dessas regras, a resposta é <code>422</code> e nada é salvo.</li>
+<li>Os anexos aparecem na seção &quot;Documentos&quot; do contrato e entram na extração de texto (<a href="#anexos-de-contrato">Anexos de contrato</a>).</li>
+</ul>
+
 <blockquote>
 <p>Exemplo de Corpo</p>
 </blockquote>
@@ -2103,6 +2212,39 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
   </span><span class="s2">"customer_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Person"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"supplier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"486"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"supplier_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Company"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo de Corpo com anexos</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="s2">"contract"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="s2">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sale"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Contrato Desenvolvimento de Software ABD"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Contrato Desenvolvimento de Software"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"customer_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1617"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"customer_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Person"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"supplier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"486"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"supplier_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Company"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"attachments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contrato-assinado.pdf"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/pdf"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZy..."</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo de erro com anexos (422)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="s2">"errors"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="s2">"attachments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"O anexo planilha.xls tem um tipo não permitido. Tipos aceitos: PDF, DOCX, TXT, PNG e JPG."</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre>
 <blockquote>
@@ -2203,6 +2345,33 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
 <td>overdue_automatic_management (boolean, optional)</td>
 <td>Permitir faturamento automático em caso de inadimplência. (Se &#39;registration_method&#39; for &#39;subscription&#39;, ou não informado, será false)</td>
 </tr>
+<tr>
+<td>attachments (Attachment, optional)</td>
+<td>Anexos (Array). Até 5 por requisição, até 10 MB cada; tipos PDF, DOCX, TXT, PNG e JPG</td>
+</tr>
+</tbody></table>
+
+<p><br>
+<strong> Campos do node Attachment </strong></p>
+
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>filename (string)</td>
+<td>Nome original do arquivo. Ex: contrato-assinado.pdf</td>
+</tr>
+<tr>
+<td>content (string)</td>
+<td>Representação em Base64 do conteúdo do arquivo</td>
+</tr>
+<tr>
+<td>content_type (string)</td>
+<td>Tipo de conteúdo do arquivo. Ex: application/pdf</td>
+</tr>
 </tbody></table>
 
           <h2 id='lista-contrato-s'>Lista Contrato(s)</h2>
@@ -2265,7 +2434,15 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
   </div>
 </div>
 
-<p>Onde &quot;teste&quot; deverá ser o nome do seu contrato, e <code>customer_id</code> se refere ao ID do cliente</p>
+<p>Onde &quot;teste&quot; deverá ser o nome do seu contrato, e <code>customer_id</code> se refere ao ID do cliente. Informe pelo menos um dos dois;
+para listar todos os contratos de um cliente, use só o <code>customer_id</code> (<code>api/v1/contracts/search?customer_id=1617</code>).</p>
+
+<ul>
+<li>Retorna contratos ativos e encerrados, com <code>state</code> (<code>active</code> ou <code>inactive</code>) e <code>status</code>.</li>
+<li><code>attachments_count</code> é a quantidade de anexos do contrato (<a href="#anexos-de-contrato">Anexos de contrato</a>).</li>
+<li>O <code>customer_id</code> não diferencia o tipo do cliente: uma empresa e uma pessoa da mesma conta podem ter o mesmo ID.
+Confira o <code>customer_type</code> de cada contrato no retorno.</li>
+</ul>
 
 <blockquote>
 <p>Exemplo de Corpo</p>
@@ -2302,6 +2479,7 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
             </span><span class="s2">"cancel_date"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
             </span><span class="s2">"cancel_reason"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
             </span><span class="s2">"overdue_automatic_management"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"attachments_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
             </span><span class="s2">"plan"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
         </span><span class="p">}</span><span class="w">
     </span><span class="p">]</span><span class="w">
@@ -2370,12 +2548,30 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
 
 <p>O corpo da requisição deverá conter somente o(s) campo(s) que deseja(m) ser atualizado(s), tomando como base a mesma estrutura de criação.</p>
 
+<p>No campo <code>attachments</code>, os anexos enviados são <strong>adicionados</strong> aos que o contrato já tem; nenhum anexo é removido. As
+regras e o formato são os mesmos de <a href="#cria-contrato">Cria Contrato</a>, inclusive o corpo dentro de <code>&quot;contract&quot;</code>.</p>
+
 <blockquote>
 <p>Exemplo de Corpo</p>
 </blockquote>
 <pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
   </span><span class="s2">"comments"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Contrato de cliente vips"</span><span class="p">,</span><span class="w">
   </span><span class="s2">"overdue_automatic_management"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo de Corpo com anexos</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="s2">"contract"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="s2">"attachments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aditivo-01.docx"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/vnd.openxmlformats-officedocument.wordprocessingml.document"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"UEsDBBQAAAAIAAAAIQB..."</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre>
 <blockquote>
@@ -2431,6 +2627,321 @@ Quando ocorre uma <strong>falha na geração ou no registro</strong> do boleto d
 </blockquote>
 <pre class="highlight json tab-json"><code><span class="w">  </span><span class="s2">"Não há conteudo de retorno ao deletar"</span><span class="w">
 </span></code></pre>
+          <h1 id='anexos-de-contrato'>Anexos de contrato</h1>
+<p>Os anexos de contrato são os documentos da seção &quot;Documentos&quot; do contrato no Faturamento. Pela API é possível listar
+os anexos, ver os detalhes de cada um, baixar o arquivo e ler o seu conteúdo em texto. Para incluir anexos, use o campo
+<code>attachments</code> em <a href="#cria-contrato">Cria Contrato</a> e <a href="#atualizar-contrato">Atualizar Contrato</a>.</p>
+
+<ul>
+<li>Contrato ou anexo de outra conta retorna <code>404</code>.</li>
+<li>O texto dos anexos é extraído em segundo plano logo depois do envio (pela tela ou pela API). Enquanto isso, o anexo
+fica com <code>content_status</code> igual a <code>pending</code>.</li>
+</ul>
+
+<p><br>
+<strong> Campos do anexo </strong></p>
+
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>id (integer)</td>
+<td>ID do anexo</td>
+</tr>
+<tr>
+<td>filename (string)</td>
+<td>Nome do arquivo</td>
+</tr>
+<tr>
+<td>content_type (string)</td>
+<td>Tipo do arquivo. Ex: application/pdf</td>
+</tr>
+<tr>
+<td>size (integer)</td>
+<td>Tamanho do arquivo em bytes</td>
+</tr>
+<tr>
+<td>content_status (string)</td>
+<td>Situação do conteúdo em texto (ver tabela abaixo)</td>
+</tr>
+<tr>
+<td>attachment_updated_at (string)</td>
+<td>Data do envio do arquivo. Formato: dd/mm/yyyy hh:mm:ss -03:00</td>
+</tr>
+<tr>
+<td>download_url (string)</td>
+<td>Endereço para baixar o arquivo (<a href="#download-do-anexo">Download do Anexo</a>)</td>
+</tr>
+<tr>
+<td>content_url (string)</td>
+<td>Endereço para ler o conteúdo em texto (<a href="#conteudo-do-anexo">Conteúdo do Anexo</a>)</td>
+</tr>
+</tbody></table>
+
+<p><br>
+<strong> Valores de content_status </strong></p>
+
+<table><thead>
+<tr>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>pending</td>
+<td>O texto ainda está sendo extraído. Tente de novo em instantes.</td>
+</tr>
+<tr>
+<td>available</td>
+<td>O texto está disponível no <code>content_url</code>.</td>
+</tr>
+<tr>
+<td>unavailable</td>
+<td>O texto não pode ser extraído: documento escaneado (PDF sem camada de texto), imagem, outro formato ou arquivo acima de 10 MB. Use o <code>download_url</code>.</td>
+</tr>
+<tr>
+<td>failed</td>
+<td>Houve um erro na extração. Use o <code>download_url</code>.</td>
+</tr>
+</tbody></table>
+
+<p>O texto é extraído de <strong>PDF com camada de texto</strong>, <strong>DOCX</strong> e <strong>TXT</strong>. Os demais formatos ficam <code>unavailable</code>.</p>
+
+          <h2 id='lista-anexos-do-contrato'>Lista Anexos do Contrato</h2>
+<p>Lista os anexos de um contrato, com paginação</p>
+
+<div class="api-endpoint">
+  <div class="endpoint-data">
+    <i class="label label-get">GET</i>
+     api/v1/contracts/{contract_id}/attachments?page=1&per_page=50
+  </div>
+</div>
+
+<p>Onde <code>contract_id</code> é o ID do contrato.</p>
+
+<p><code>page</code> é a página desejada (padrão 1) e <code>per_page</code> tem como características:</p>
+
+<ul>
+<li><strong>default</strong>: 50</li>
+<li><strong>valor máximo</strong>: 100</li>
+</ul>
+
+<p>Contrato sem anexos retorna a lista <code>attachments</code> vazia.</p>
+
+<blockquote>
+<p>Exemplo de Corpo</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="w">  </span><span class="s2">"Essa requisição não possui corpo"</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"per_page"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"attachments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8812</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contrato-prestacao-servicos.pdf"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"content_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/pdf"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">284311</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"available"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"attachment_updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14/03/2025 10:42:17 -03:00"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"download_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://faturamento.fintera.com.br/api/v1/contracts/1532/attachments/8812/download"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"content_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://faturamento.fintera.com.br/api/v1/contracts/1532/attachments/8812/content"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8814</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contrato-assinado-scan.jpg"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"content_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image/jpeg"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">1830456</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unavailable"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"attachment_updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"20/06/2025 09:15:03 -03:00"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"download_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://faturamento.fintera.com.br/api/v1/contracts/1532/attachments/8814/download"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"content_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://faturamento.fintera.com.br/api/v1/contracts/1532/attachments/8814/content"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+          <h2 id='detalhes-do-anexo'>Detalhes do Anexo</h2>
+<p>Mostra os detalhes de um anexo do contrato</p>
+
+<div class="api-endpoint">
+  <div class="endpoint-data">
+    <i class="label label-get">GET</i>
+     api/v1/contracts/{contract_id}/attachments/{id}
+  </div>
+</div>
+
+<p>Onde <code>contract_id</code> é o ID do contrato e <code>id</code> é o ID do anexo. Anexo de outro contrato ou de outra conta retorna <code>404</code>.</p>
+
+<blockquote>
+<p>Exemplo de Corpo</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="w">  </span><span class="s2">"Essa requisição não possui corpo"</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"attachment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8812</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contrato-prestacao-servicos.pdf"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/pdf"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">284311</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"available"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"attachment_updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14/03/2025 10:42:17 -03:00"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"download_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://faturamento.fintera.com.br/api/v1/contracts/1532/attachments/8812/download"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"content_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://faturamento.fintera.com.br/api/v1/contracts/1532/attachments/8812/content"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+          <h2 id='download-do-anexo'>Download do Anexo</h2>
+<p>Baixa o arquivo de um anexo do contrato</p>
+
+<div class="api-endpoint">
+  <div class="endpoint-data">
+    <i class="label label-get">GET</i>
+     api/v1/contracts/{contract_id}/attachments/{id}/download
+  </div>
+</div>
+
+<p>A resposta é um redirecionamento (<code>302 Found</code>) para um link seguro do Faturamento, assinado e válido por <strong>1 hora</strong>.
+Abrindo esse link, o arquivo é baixado (<code>Content-Disposition: attachment</code>).</p>
+
+<ul>
+<li>O link de destino abre sem o token da API enquanto for válido: quem o receber consegue baixar o arquivo nesse
+período. Depois de 1 hora, ou se for alterado, ele retorna <code>404</code>.</li>
+<li><strong>Guarde o <code>download_url</code>, e não o link de destino.</strong> Para baixar de novo, chame o <code>download_url</code>, que gera um link
+novo.</li>
+</ul>
+
+<blockquote>
+<p>Exemplo de Corpo</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="w">  </span><span class="s2">"Essa requisição não possui corpo"</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno</p>
+</blockquote>
+<pre class="highlight plaintext"><code>HTTP/1.1 302 Found
+Location: https://faturamento.fintera.com.br/attachments/downloads/ZXlKZmNtRnBiSE1pT25zaWJ...
+</code></pre>
+          <h2 id='conteudo-do-anexo'>Conteúdo do Anexo</h2>
+<p>Retorna o conteúdo do anexo em texto, em páginas</p>
+
+<div class="api-endpoint">
+  <div class="endpoint-data">
+    <i class="label label-get">GET</i>
+     api/v1/contracts/{contract_id}/attachments/{id}/content?page=1
+  </div>
+</div>
+
+<p>O texto vem em blocos de cerca de 20 mil caracteres. <code>page</code> é o bloco desejado (padrão 1) e <code>total_pages</code> indica
+quantos blocos existem. Uma página depois da última retorna <code>content</code> vazio.</p>
+
+<ul>
+<li>O texto é UTF-8 puro.</li>
+<li>Em PDF, cada página do documento original começa com a marcação <code>--- página N ---</code>.</li>
+<li>Quando não há texto (<code>pending</code>, <code>unavailable</code> ou <code>failed</code>), <code>content</code> vem <code>null</code>, <code>total_pages</code> vem <code>0</code> e o campo
+<code>message</code> explica o motivo.</li>
+</ul>
+
+<table><thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>content_status (string)</td>
+<td>Situação do conteúdo (ver <a href="#anexos-de-contrato">Anexos de contrato</a>)</td>
+</tr>
+<tr>
+<td>content (string)</td>
+<td>Texto do bloco pedido</td>
+</tr>
+<tr>
+<td>message (string)</td>
+<td>Explicação quando não há texto; <code>null</code> com <code>available</code></td>
+</tr>
+<tr>
+<td>page (integer)</td>
+<td>Bloco retornado</td>
+</tr>
+<tr>
+<td>total_pages (integer)</td>
+<td>Quantidade de blocos</td>
+</tr>
+</tbody></table>
+
+<blockquote>
+<p>Exemplo de Corpo</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="w">  </span><span class="s2">"Essa requisição não possui corpo"</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno (available)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"available"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"--- página 1 ---</span><span class="se">\n</span><span class="s2">CONTRATO DE PRESTAÇÃO DE SERVIÇOS</span><span class="se">\n</span><span class="s2">...</span><span class="se">\n\n</span><span class="s2">--- página 2 ---</span><span class="se">\n</span><span class="s2">Cláusula 3: ..."</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"message"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno (pending)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"content"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O texto deste anexo ainda está sendo extraído. Tente novamente em instantes."</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno (unavailable)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unavailable"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"content"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O texto deste anexo não pode ser extraído. Use o download_url para baixar o arquivo."</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<blockquote>
+<p>Exemplo do retorno (failed)</p>
+</blockquote>
+<pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"content_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"failed"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"content"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O texto deste anexo não pode ser extraído. Use o download_url para baixar o arquivo."</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"total_pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+          <h2 id='fluxo-recomendado'>Fluxo recomendado</h2>
+<p>Para chegar ao texto do contrato de um cliente a partir do nome dele:</p>
+
+<ol>
+<li><strong>Buscar o cliente pelo nome</strong>: <a href="#busca-empresa">Busca Empresa</a> (<code>api/v1/companies/search?name=...</code>) ou
+<a href="#busca-pessoa">Busca Pessoa</a> (<code>api/v1/people/search?name=...</code>). Guarde o <code>id</code> do cliente.</li>
+<li><strong>Buscar os contratos do cliente</strong>: <a href="#busca-contrato">Busca Contrato</a> com <code>api/v1/contracts/search?customer_id={id}</code>.
+Confira o <code>customer_type</code> de cada contrato e use os que têm <code>attachments_count</code> maior que zero.</li>
+<li><strong>Listar os anexos</strong>: <a href="#lista-anexos-do-contrato">Lista Anexos do Contrato</a> com
+<code>api/v1/contracts/{contract_id}/attachments</code>.</li>
+<li><strong>Ler o conteúdo</strong>: chame o <code>content_url</code> do anexo, página por página até <code>total_pages</code>. Se o <code>content_status</code> não
+for <code>available</code>, use o <code>download_url</code> para baixar o arquivo.</li>
+</ol>
+
           <h1 id='plano-de-assinaturas'>Plano de assinaturas</h1><h2 id='trocas-de-plano-de-assinaturas'>Trocas de plano de assinaturas</h2>
 <p>Realiza processo de troca de plano de uma assinatura</p>
 
