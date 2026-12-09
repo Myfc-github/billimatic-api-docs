@@ -136,7 +136,7 @@ DEPENDENCIES
   tzinfo (~> 2.0.5)
 
 RUBY VERSION
-   ruby 2.6.0p0
+   ruby 2.6.10p210
 
 BUNDLED WITH
    2.3.21
